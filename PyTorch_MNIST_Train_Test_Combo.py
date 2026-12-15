@@ -24,7 +24,7 @@ test_data = datasets.FashionMNIST(
 batch_size = 64
 
 #print("Create data loaders")
-train_dataloader = DataLoader(training_data, batch_size=batch_size)
+train_dataloader = DataLoader(training_data, batch_size=batch_size, shuffle=True)
 test_dataloader = DataLoader(test_data, batch_size=batch_size)
 
 #for x, y in test_dataloader:
@@ -91,9 +91,9 @@ def test(dataloader, model, loss_fn, epoch):
         for X, y in dataloader:
             X, y = X.to(device), y.to(device)
             pred = model(X)
-            test_loss += loss_fn(pred, y).item()
+            test_loss += loss_fn(pred, y).item() * len(y)
             correct += (pred.argmax(1) == y).type(torch.float).sum().item()
-    test_loss /= num_batches
+    test_loss /= size
     correct /= size
     print(f"Epoch: {epoch} Accuracy: {(100*correct):>0.1f}%, Avg loss: {test_loss:>8f}")
     return 100*correct
@@ -101,13 +101,20 @@ def test(dataloader, model, loss_fn, epoch):
 epochs = 20#50
 results = []
 
-for t in range(epochs):
+for t in range(1, epochs + 1):
     #print(f"Epoch {t+1}\n-------------------------------")
     train(train_dataloader, model, loss_fn, optimizer)
     percentcorrect = test(test_dataloader, model, loss_fn, t)
     results.append([t, percentcorrect])
 
 plt.plot(*zip(*results))
+plt.xlabel("Epoch")
+plt.ylabel("Accuracy (%)")
+plt.title("FashionMNIST Test Accuracy")
+plt.grid(True)
+plt.savefig("accuracy.png", dpi=150, bbox_inches="tight")
 plt.show()
+
+torch.save(model.state_dict(), "model.pth")
 
 print("Done!")
