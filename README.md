@@ -60,24 +60,43 @@ performance changes with additional training.
 Below is a sample output of train_test.py:
 
 Epoch: 1 Accuracy: 39.1%, Avg loss: 2.203337
+
 Epoch: 2 Accuracy: 38.3%, Avg loss: 2.024420
+
 Epoch: 3 Accuracy: 45.0%, Avg loss: 1.711423
+
 Epoch: 4 Accuracy: 58.7%, Avg loss: 1.416028
+
 Epoch: 5 Accuracy: 63.0%, Avg loss: 1.217298
+
 Epoch: 6 Accuracy: 65.0%, Avg loss: 1.084687
+
 Epoch: 7 Accuracy: 66.1%, Avg loss: 0.991472
+
 Epoch: 8 Accuracy: 67.1%, Avg loss: 0.922985
+
 Epoch: 9 Accuracy: 67.9%, Avg loss: 0.873202
+
 Epoch: 10 Accuracy: 69.1%, Avg loss: 0.834419
+
 Epoch: 11 Accuracy: 70.2%, Avg loss: 0.804309
+
 Epoch: 12 Accuracy: 71.5%, Avg loss: 0.779320
+
 Epoch: 13 Accuracy: 72.3%, Avg loss: 0.757604
+
 Epoch: 14 Accuracy: 72.1%, Avg loss: 0.741416
+
 Epoch: 15 Accuracy: 73.6%, Avg loss: 0.724742
+
 Epoch: 16 Accuracy: 74.5%, Avg loss: 0.706439
+
 Epoch: 17 Accuracy: 75.4%, Avg loss: 0.693019
+
 Epoch: 18 Accuracy: 75.8%, Avg loss: 0.678673
+
 Epoch: 19 Accuracy: 76.8%, Avg loss: 0.666278
+
 Epoch: 20 Accuracy: 77.1%, Avg loss: 0.655857
 
 <img width="843" height="680" alt="image" src="https://github.com/user-attachments/assets/e432a33e-ecad-4694-a113-8c04bba6c1e0" />
